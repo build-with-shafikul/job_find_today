@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Computer Operator Jobs - Last 3 Days</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px 0;
+            margin-bottom: 30px;
+            border-radius: 0 0 20px 20px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+        header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+        }
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        .stats {
+            background: rgba(255,255,255,0.2);
+            padding: 15px 25px;
+            border-radius: 50px;
+            backdrop-filter: blur(10px);
+        }
+        .job-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+        }
+        .job-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            border: 1px solid #eef0f3;
+        }
+        .job-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+        }
+        .job-card.featured {
+            border-left: 4px solid #667eea;
+        }
+        .job-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #2d3748;
+            margin-bottom: 8px;
+        }
+        .job-company {
+            font-size: 1rem;
+            color: #667eea;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+        .job-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+            color: #718096;
+        }
+        .job-meta span {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .job-meta i {
+            color: #667eea;
+        }
+        .job-description {
+            color: #4a5568;
+            font-size: 0.95rem;
+            margin-bottom: 15px;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        .job-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 15px;
+            border-top: 1px solid #eef0f3;
+        }
+        .job-deadline {
+            background: #fff5f5;
+            color: #e53e3e;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        .job-deadline.urgent {
+            background: #fed7d7;
+            color: #c53030;
+        }
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #667eea;
+            color: #667eea;
+        }
+        .btn-outline:hover {
+            background: #667eea;
+            color: white;
+        }
+        .no-jobs {
+            text-align: center;
+            padding: 60px 20px;
+            color: #718096;
+        }
+        .no-jobs h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: #4a5568;
+        }
+        .filter-bar {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            margin-bottom: 30px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            align-items: center;
+        }
+        .filter-bar label {
+            font-weight: 600;
+            color: #4a5568;
+        }
+        .filter-bar select, .filter-bar input {
+            padding: 10px 15px;
+            border: 2px solid #eef0f3;
+            border-radius: 8px;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+        .filter-bar select:focus, .filter-bar input:focus {
+            border-color: #667eea;
+        }
+        .source-badge {
+            display: inline-block;
+            background: #eef0f3;
+            color: #4a5568;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div>
+                <h1>🖥️ Computer Operator Jobs</h1>
+                <p>Latest postings from the last {{ days_back }} days</p>
+            </div>
+            <div class="stats">
+                <strong>{{ total_jobs }}</strong> jobs found
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="filter-bar">
+            <label>Filter by:</label>
+            <select id="locationFilter">
+                <option value="">All Locations</option>
+                {% for job in jobs %}
+                    {% if job.location %}
+                        <option value="{{ job.location }}">{{ job.location }}</option>
+                    {% endif %}
+                {% endfor %}
+            </select>
+            <input type="text" id="searchInput" placeholder="Search by title, company...">
+        </div>
+
+        {% if jobs %}
+            <div class="job-grid" id="jobGrid">
+                {% for job in jobs %}
+                <div class="job-card {% if job.source_site == 'bdjobs.com' %}featured{% endif %}" data-location="{{ job.location }}" data-title="{{ job.title }}" data-company="{{ job.company }}">
+                    <div class="job-title">{{ job.title }}</div>
+                    <div class="job-company">{{ job.company }}</div>
+                    <div class="job-meta">
+                        <span>📍 {{ job.location }}</span>
+                        <span>📅 {{ job.date_posted|date:"M d, Y" }}</span>
+                        <span>⏱️ {{ job.job_type }}</span>
+                    </div>
+                    <div class="job-description">{{ job.description|truncatewords:30 }}</div>
+                    <div class="job-footer">
+                        <span class="source-badge">{{ job.source_site }}</span>
+                        {% if job.date_posted|date:"Y-m-d" == today|date:"Y-m-d" %}
+                            <span class="job-deadline urgent">Posted Today</span>
+                        {% elif job.date_posted|date:"Y-m-d" == yesterday|date:"Y-m-d" %}
+                            <span class="job-deadline">Posted Yesterday</span>
+                        {% else %}
+                            <span class="job-deadline">{{ job.date_posted|date:"M d" }}</span>
+                        {% endif %}
+                    </div>
+                    <div style="margin-top: 15px;">
+                        <a href="{% url 'job_detail' job.id %}" class="btn">View Details</a>
+                        <a href="{{ job.source_url }}" target="_blank" class="btn btn-outline" style="margin-left: 10px;">Original Post</a>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="no-jobs">
+                <h3>No jobs found</h3>
+                <p>No computer operator jobs posted in the last {{ days_back }} days.</p>
+            </div>
+        {% endif %}
+    </div>
+
+    <script>
+        // Get today and yesterday for comparison
+        const today = new Date().toISOString().split('T')[0];
+        const yesterday = new Date(Date.now() - 86400000).toISOString().split('T')[0];
+        
+        // Filter functionality
+        const locationFilter = document.getElementById('locationFilter');
+        const searchInput = document.getElementById('searchInput');
+        const jobCards = document.querySelectorAll('.job-card');
+        
+        function filterJobs() {
+            const location = locationFilter.value.toLowerCase();
+            const search = searchInput.value.toLowerCase();
+            
+            jobCards.forEach(card => {
+                const cardLocation = card.dataset.location.toLowerCase();
+                const cardTitle = card.dataset.title.toLowerCase();
+                const cardCompany = card.dataset.company.toLowerCase();
+                
+                const locationMatch = !location || cardLocation.includes(location);
+                const searchMatch = !search || 
+                    cardTitle.includes(search) || 
+                    cardCompany.includes(search);
+                
+                if (locationMatch && searchMatch) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+        
+        locationFilter.addEventListener('change', filterJobs);
+        searchInput.addEventListener('input', filterJobs);
+    </script>
+</body>
+</html>

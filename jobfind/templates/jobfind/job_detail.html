@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ job.title }} - {{ job.company }}</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px 0;
+            margin-bottom: 30px;
+            border-radius: 0 0 20px 20px;
+        }
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: white;
+            text-decoration: none;
+            padding: 10px 20px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50px;
+            transition: all 0.3s;
+        }
+        .back-link:hover {
+            background: rgba(255,255,255,0.3);
+        }
+        .job-detail-card {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+        .job-header {
+            border-bottom: 2px solid #eef0f3;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+        .job-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #2d3748;
+            margin-bottom: 10px;
+        }
+        .job-company {
+            font-size: 1.2rem;
+            color: #667eea;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+        .job-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            color: #718096;
+        }
+        .job-meta-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 1rem;
+        }
+        .job-meta-item i {
+            color: #667eea;
+        }
+        .job-section {
+            margin-bottom: 30px;
+        }
+        .job-section h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #2d3748;
+            margin-bottom: 12px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #667eea;
+            display: inline-block;
+        }
+        .job-description, .job-requirements {
+            color: #4a5568;
+            line-height: 1.8;
+            white-space: pre-wrap;
+        }
+        .job-footer {
+            display: flex;
+            gap: 15px;
+            padding-top: 20px;
+            border-top: 2px solid #eef0f3;
+            flex-wrap: wrap;
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 25px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #667eea;
+            color: #667eea;
+        }
+        .btn-outline:hover {
+            background: #667eea;
+            color: white;
+        }
+        .badge {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        .badge-source {
+            background: #eef0f3;
+            color: #4a5568;
+        }
+        .badge-date {
+            background: #ebf8ff;
+            color: #3182ce;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <a href="{% url 'job_list' %}" class="back-link">← Back to Jobs</a>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="job-detail-card">
+            <div class="job-header">
+                <h1 class="job-title">{{ job.title }}</h1>
+                <div class="job-company">{{ job.company }}</div>
+                <div class="job-meta">
+                    <span class="job-meta-item">📍 {{ job.location }}</span>
+                    <span class="job-meta-item">📅 Posted: {{ job.date_posted|date:"F d, Y" }}</span>
+                    <span class="job-meta-item">⏱️ {{ job.job_type }}</span>
+                    {% if job.salary %}
+                        <span class="job-meta-item">💰 {{ job.salary }}</span>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="job-section">
+                <h3>📝 Job Description</h3>
+                <div class="job-description">{{ job.description }}</div>
+            </div>
+
+            {% if job.requirements %}
+            <div class="job-section">
+                <h3>✅ Requirements</h3>
+                <div class="job-requirements">{{ job.requirements }}</div>
+            </div>
+            {% endif %}
+
+            <div class="job-section">
+                <h3>📌 Additional Info</h3>
+                <div class="job-meta" style="gap: 15px;">
+                    <span class="badge badge-source">{{ job.source_site }}</span>
+                    <span class="badge badge-date">Scraped: {{ job.created_at|date:"F d, Y H:i" }}</span>
+                </div>
+            </div>
+
+            <div class="job-footer">
+                <a href="{{ job.source_url }}" target="_blank" class="btn">View Original Post</a>
+                <a href="{% url 'job_list' %}" class="btn btn-outline">← Back to List</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
