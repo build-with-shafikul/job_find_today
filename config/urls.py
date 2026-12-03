@@ -16,10 +16,14 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path, include
-from django.views.generic import RedirectView
+from django.shortcuts import redirect
+from jobfind import views
+
+def handler404(request, exception=None):
+    return redirect('home')
 
 urlpatterns = [
-    path('', RedirectView.as_view(url='/jobs/', permanent=False)),
+    path('', views.job_list, name='home'),
     path('jobs/', include('jobfind.urls')),
     path('admin/', admin.site.urls),
 ]
